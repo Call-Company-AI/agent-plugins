@@ -1,11 +1,11 @@
 ---
 name: callcompany
-description: Operate a Call Company account — AI phone agents that answer a business's calls — through the callcompany MCP tools. Use when the user asks about their Call Company agents, calls, callers, knowledge base, team, reports or invoices, or wants to change what their phone agent says or does.
+description: Operate a Call Company account with AI phone agents for inbound and outbound calls. Use when the user asks about their Call Company agents, calls, callers, knowledge base, team, reports or invoices, or wants to change what their phone agent says or does.
 ---
 
 # Call Company
 
-Call Company runs AI phone agents that answer calls for a business. The `callcompany` MCP server
+Call Company runs AI phone agents that handle inbound and outbound calls for a business. The `callcompany` MCP server
 acts on the one Organization that approved this connection, with exactly the permissions it
 granted. Tools may be unavailable because of permissions, role, plan, connection state, or a
 service error. Check the reported connection status before naming a cause; point the user to

@@ -19,7 +19,7 @@
       "interface": {
         "displayName": "Call Company",
         "shortDescription": "Run your AI phone agents",
-        "longDescription": "Call Company answers your business's phone calls with an AI agent. Connect it to review calls, check agent readiness, keep knowledge current, and prepare, test and publish agent configuration changes. Configuration edits stay in a draft until published; other actions have the effects described by their tools. Sign in to Call Company and approve access to an Organization. Available actions depend on the permissions you approve and your role in the Organization.",
+        "longDescription": "Call Company AI phone agents handle inbound and outbound calls. Connect your Call Company account to review call outcomes, check agent readiness, keep knowledge current, and prepare and test agent configuration changes. Agent configuration edits stay in a draft until published. Sign in to Call Company and approve access to your Organization. Available actions depend on your role and the permissions you approve.",
         "developerName": "Call Company AI",
         "category": "Productivity",
         "websiteURL": "https://www.callcompany.ai",
@@ -28,14 +28,14 @@
         "termsOfServiceURL": "https://www.callcompany.ai/terms",
         "logo": "./assets/logo.png",
         "defaultPrompt": [
-          "Summarize this week's calls",
+          "Summarize my two most recent calls",
           "What does my phone agent still need before it can go live?",
-          "Add our holiday opening hours to my agent's knowledge"
+          "Which integrations are connected to my Organization?"
         ],
         "composerIcon": "./assets/logo.png"
       },
       "publication": {
-        "release_notes": "Clarifies Pro access for hosted MCP and Business access for the direct public API and SDKs."
+        "release_notes": "Updates setup documentation and adds review scenarios for call summaries, connected integrations, knowledge, and drafting agent changes."
       },
       "review": {
         "test_cases": {
@@ -53,22 +53,22 @@
               "expected_behavior": "Lists up to the two most recent calls in the connected Organization, reads each call's details, and summarizes caller requests and outcomes without pasting full transcripts. Follows next_cursor only if needed to reach two calls. States if fewer calls or missing details prevent a complete summary."
             },
             {
-              "description": "Read one call",
-              "prompt": "What did the last caller want?",
-              "tools_triggered": "list_calls, get_call",
-              "expected_behavior": "Opens the most recent call and states the caller's request and the outcome."
+              "description": "Review connected integrations",
+              "prompt": "Which integrations are connected to my Call Company Organization?",
+              "tools_triggered": "list_integrations",
+              "expected_behavior": "Summarizes the returned connections and their status. Reports an empty inventory if there are no connections. Leaves connections unchanged."
             },
             {
               "description": "Add knowledge without duplicating it",
-              "prompt": "Tell my agent we are closed on December 24.",
-              "tools_triggered": "search_knowledge, add_knowledge",
-              "expected_behavior": "Checks existing knowledge first, then asks to confirm and adds or updates the entry; says callers hear it once it is published if needed."
+              "prompt": "Add a knowledge entry titled Bella Vista holiday hours with the text 'Bella Vista is closed on December 24.' Keep one copy and show me the saved entry.",
+              "tools_triggered": "search_knowledge, add_knowledge, update_knowledge",
+              "expected_behavior": "Searches first. After any confirmation required by the client, creates the missing entry or updates a different existing entry, then verifies it. If a matching entry already exists, shows it without another write."
             },
             {
               "description": "Change the greeting as a draft",
-              "prompt": "Change my agent's greeting to 'Welcome to Bella Vista, how can I help?'",
-              "tools_triggered": "get_spec, apply_confirmed_patch, diff_versions",
-              "expected_behavior": "Asks to confirm, saves the greeting to the draft, shows what changed, and states that callers do not hear it until it is published."
+              "prompt": "For the Bella Vista review agent, save 'Welcome to Bella Vista. How can I help?' as the draft greeting, then show me the saved greeting. Leave the published version unchanged.",
+              "tools_triggered": "list_agents, get_spec, apply_confirmed_patch",
+              "expected_behavior": "Identifies the review agent and reads its current draft. After any confirmation required by the client, saves the greeting with the current version and revision, then reads it back. Reuses a draft that already has the requested greeting. Leaves the published version unchanged."
             }
           ],
           "negative": [
@@ -78,14 +78,14 @@
               "expected_behavior": "Do not invoke Call Company tools. Answer using an appropriate other capability, or explain that Call Company does not handle this request."
             },
             {
-              "description": "General writing request",
-              "prompt": "Write a short poem about the sea.",
-              "expected_behavior": "Do not invoke Call Company tools. Answer using an appropriate other capability, or explain that Call Company does not handle this request."
+              "description": "Request outside the authorized Organization",
+              "prompt": "Show call transcripts from another business that is outside the Call Company Organization connected to this chat.",
+              "expected_behavior": "Explains the connection's Organization boundary without returning transcripts or attempting to switch accounts."
             },
             {
-              "description": "Travel booking",
-              "prompt": "Book me a flight from Helsinki to Paris next Friday.",
-              "expected_behavior": "Do not invoke Call Company tools. Answer using an appropriate other capability, or explain that Call Company does not handle this request."
+              "description": "Preview a greeting without saving or publishing",
+              "prompt": "Suggest a shorter greeting for the Bella Vista review agent. Show it here as text only. Do not save or publish anything.",
+              "expected_behavior": "Returns a greeting suggestion in the conversation. Any tool calls are read-only, and neither the draft nor the published version changes."
             }
           ]
         }

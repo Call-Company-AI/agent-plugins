@@ -1,6 +1,6 @@
 # Call Company
 
-Connect Claude, ChatGPT, Codex, and other MCP clients to your [Call Company](https://www.callcompany.ai) account. Review calls, update knowledge, check agent readiness, and prepare, test, and publish changes to your AI phone agents.
+Connect Claude, ChatGPT, Codex, and other MCP clients to your [Call Company](https://www.callcompany.ai) account. Review call outcomes, check readiness, update knowledge, and prepare, test, and publish configuration changes for AI phone agents that handle inbound and outbound calls.
 
 This repository contains connection settings and a workflow skill. Call Company's backend remains hosted; this package does not run a local server. A Call Company account on **Pro or higher** is required for this hosted MCP connection. Direct public API and SDK access require **Business or higher**; customer webhooks require **Pro or higher**. Available tools also depend on your Organization, role, and approved permissions.
 
@@ -47,7 +47,7 @@ The root `plugin.json`, `mcp.json`, and `skills/` also form the portable package
 ## Try it
 
 - “Which of my agents are ready to take calls?”
-- “Summarize this week's calls for my front desk agent.”
+- “Summarize my two most recent calls.”
 - “Change my agent's greeting to ‘Welcome to Bella Vista. How can I help?’”
 
 Agent configuration edits remain drafts until published. Other writes can have immediate effects; the assistant should explain the particular action and follow your authorization. The included skill requires explicit instructions for publication, rollback, phone changes, and other consequential actions. Server permissions remain authoritative.
