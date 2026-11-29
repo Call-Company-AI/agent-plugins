@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — unreleased
+
+- Document hosted MCP access on Pro and above, and direct public API/SDK access on Business and above.
+- Match OpenAI's review-case schema and keep directory listing copy free of plan advertising.
+- Pin package-validation actions to immutable commits.
+- Move the plugin into `plugins/callcompany`, so Claude's directory scans only plugin files; ChatGPT manifests move to `openai/`. Archive contents are unchanged apart from the branding note.
+- Describe inbound and outbound calls; repeatable review scenarios for recent calls, connected integrations, knowledge and draft greetings; updated starter prompts.
+
 ## 0.1.0 — 2026-10-23
 
 - Initial public Claude marketplace and portable ChatGPT/Codex package.

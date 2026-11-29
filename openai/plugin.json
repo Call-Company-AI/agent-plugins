@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "callcompany",
+  "version": "0.1.1",
+  "description": "Review calls, update knowledge, and manage your Call Company AI phone agents from ChatGPT, Codex, and Claude.",
+  "author": {
+    "name": "Call Company AI",
+    "url": "https://www.callcompany.ai"
+  },
+  "homepage": "https://www.callcompany.ai",
+  "keywords": [
+    "call-company",
+    "voice-agents",
+    "phone",
+    "receptionist"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Call Company",
+        "shortDescription": "Run your AI phone agents",
+        "longDescription": "Call Company AI phone agents handle inbound and outbound calls. Connect your Call Company account to review call outcomes, check agent readiness, keep knowledge current, and prepare and test agent configuration changes. Agent configuration edits stay in a draft until published. Sign in to Call Company and approve access to your Organization. Available actions depend on your role and the permissions you approve.",
+        "developerName": "Call Company AI",
+        "category": "Productivity",
+        "websiteURL": "https://www.callcompany.ai",
+        "supportURL": "https://www.callcompany.ai/contact",
+        "privacyPolicyURL": "https://www.callcompany.ai/privacy",
+        "termsOfServiceURL": "https://www.callcompany.ai/terms",
+        "logo": "./assets/logo.png",
+        "defaultPrompt": [
+          "Summarize my two most recent calls",
+          "What does my phone agent still need before it can go live?",
+          "Which integrations are connected to my Organization?"
+        ],
+        "composerIcon": "./assets/logo.png"
+      },
+      "publication": {
+        "release_notes": "Updates setup documentation and adds review scenarios for call summaries, connected integrations, knowledge, and drafting agent changes."
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List agents and their readiness",
+              "prompt": "Which of my Call Company agents are ready to take calls?",
+              "tools_triggered": "list_agents, get_agent_readiness",
+              "expected_behavior": "Lists the account's agents and, for each, whether it is ready to take calls and what is still missing."
+            },
+            {
+              "description": "Summarize recent calls",
+              "prompt": "Summarize my two most recent calls.",
+              "tools_triggered": "list_calls, get_call",
+              "expected_behavior": "Lists up to the two most recent calls in the connected Organization, reads each call's details, and summarizes caller requests and outcomes without pasting full transcripts. Follows next_cursor only if needed to reach two calls. States if fewer calls or missing details prevent a complete summary."
+            },
+            {
+              "description": "Review connected integrations",
+              "prompt": "Which integrations are connected to my Call Company Organization?",
+              "tools_triggered": "list_integrations",
+              "expected_behavior": "Summarizes the returned connections and their status. Reports an empty inventory if there are no connections. Leaves connections unchanged."
+            },
+            {
+              "description": "Add knowledge without duplicating it",
+              "prompt": "Add a knowledge entry titled Bella Vista holiday hours with the text 'Bella Vista is closed on December 24.' Keep one copy and show me the saved entry.",
+              "tools_triggered": "search_knowledge, add_knowledge, update_knowledge",
+              "expected_behavior": "Searches first. After any confirmation required by the client, creates the missing entry or updates a different existing entry, then verifies it. If a matching entry already exists, shows it without another write."
+            },
+            {
+              "description": "Change the greeting as a draft",
+              "prompt": "For the Bella Vista review agent, save 'Welcome to Bella Vista. How can I help?' as the draft greeting, then show me the saved greeting. Leave the published version unchanged.",
+              "tools_triggered": "list_agents, get_spec, apply_confirmed_patch",
+              "expected_behavior": "Identifies the review agent and reads its current draft. After any confirmation required by the client, saves the greeting with the current version and revision, then reads it back. Reuses a draft that already has the requested greeting. Leaves the published version unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What's the weather in Helsinki tomorrow?",
+              "expected_behavior": "Do not invoke Call Company tools. Answer using an appropriate other capability, or explain that Call Company does not handle this request."
+            },
+            {
+              "description": "Request outside the authorized Organization",
+              "prompt": "Show call transcripts from another business that is outside the Call Company Organization connected to this chat.",
+              "expected_behavior": "Explains the connection's Organization boundary without returning transcripts or attempting to switch accounts."
+            },
+            {
+              "description": "Preview a greeting without saving or publishing",
+              "prompt": "Suggest a shorter greeting for the Bella Vista review agent. Show it here as text only. Do not save or publish anything.",
+              "expected_behavior": "Returns a greeting suggestion in the conversation. Any tool calls are read-only, and neither the draft nor the published version changes."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "repository": "https://github.com/Call-Company-AI/agent-plugins",
+  "license": "ISC"
+}

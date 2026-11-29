@@ -10,13 +10,19 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MCP_URL = "https://api.callcompany.ai/api/mcp"
+# The Claude plugin folder: the directory scans only this folder, so packaging code stays outside it.
+PLUGIN = "plugins/callcompany"
 SHARED = (
     "README.md", "LICENSE", "assets/README.md", "assets/logo.png",
     "skills/callcompany/SKILL.md",
 )
+# Archive entry name -> repository path.
 PACKAGES = {
-    "chatgpt": SHARED + ("plugin.json", "mcp.json"),
-    "claude": SHARED + (".claude-plugin/plugin.json", ".mcp.json"),
+    "chatgpt": {**{name: f"{PLUGIN}/{name}" for name in SHARED},
+                "plugin.json": "openai/plugin.json", "mcp.json": "openai/mcp.json"},
+    "claude": {**{name: f"{PLUGIN}/{name}" for name in SHARED},
+               ".claude-plugin/plugin.json": f"{PLUGIN}/.claude-plugin/plugin.json",
+               ".mcp.json": f"{PLUGIN}/.mcp.json"},
 }
 
 
@@ -39,20 +45,20 @@ def require(condition, message):
 
 
 def validate():
-    manifest = read_json("plugin.json")
-    claude = read_json(".claude-plugin/plugin.json")
+    manifest = read_json("openai/plugin.json")
+    claude = read_json(f"{PLUGIN}/.claude-plugin/plugin.json")
     require(manifest["name"] == claude["name"] == "callcompany", "Plugin names must agree")
     require(manifest["version"] == claude["version"], "Plugin versions must agree")
     require(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "Use a semantic version")
     require(manifest["license"] == claude["license"] == "ISC", "Preserve the package license")
     marketplace = read_json(".claude-plugin/marketplace.json")
     require([(p["name"], p["source"]) for p in marketplace["plugins"]] ==
-            [("callcompany", ".")], "Marketplace must select this root plugin")
-    portable = read_json("mcp.json")["mcpServers"]
+            [("callcompany", f"./{PLUGIN}")], "Marketplace must select the plugin folder")
+    portable = read_json("openai/mcp.json")["mcpServers"]
     require(portable == {"callcompany": {
         "type": "streamable-http", "url": MCP_URL,
     }}, "Portable MCP must use production OAuth without credentials")
-    require(read_json(".mcp.json") == {"mcpServers": {"callcompany": {
+    require(read_json(f"{PLUGIN}/.mcp.json") == {"mcpServers": {"callcompany": {
         "type": "http", "url": MCP_URL,
     }}}, "Claude MCP must use production OAuth without credentials")
     extension = manifest["extensions"]["com.openai"]
@@ -69,18 +75,23 @@ def validate():
     cases = extension["review"]["test_cases"]
     require(len(cases["positive"]) == 5 and len(cases["negative"]) == 3, "Need 5 positive / 3 negative cases")
     for case in cases["positive"] + cases["negative"]:
-        require(all(case.get(k) for k in ("description", "prompt", "expected_behavior")),
+        require(all(isinstance(case.get(k), str) and case[k].strip()
+                    for k in ("description", "prompt", "expected_behavior")),
                 "Review scenarios must state expected behavior")
-    png = read_bytes("assets/logo.png")
+    for case in cases["positive"]:
+        require(isinstance(case.get("tools_triggered"), str) and case["tools_triggered"].strip(),
+                "Positive tools_triggered must be a nonempty string")
+    require(read_bytes("LICENSE") == read_bytes(f"{PLUGIN}/LICENSE"), "Plugin LICENSE must match the repository LICENSE")
+    png = read_bytes(f"{PLUGIN}/assets/logo.png")
     require(png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (512, 512),
             "Expected 512x512 PNG logo")
-    for relative in sorted(set().union(*PACKAGES.values())):
+    for relative in sorted(set().union(*(files.values() for files in PACKAGES.values()))):
         content = read_bytes(relative)
         if relative.endswith((".json", ".md")):
             text = content.decode("utf-8")
             require(not re.search(r"-----BEGIN .*PRIVATE KEY-----|Bearer\s+[A-Za-z0-9._-]{20,}|sk-[A-Za-z0-9_-]{20,}", text),
                     f"Potential credential in {relative}")
-    require(len(read_bytes("README.md").split()) >= 40, "Missing plugin documentation")
+    require(len(read_bytes(f"{PLUGIN}/README.md").split()) >= 40, "Missing plugin documentation")
     return manifest["version"]
 
 
@@ -90,11 +101,11 @@ def build(output):
     for platform, files in PACKAGES.items():
         destination = output / f"callcompany-{platform}.zip"
         with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-            for relative in sorted(files):
-                entry = zipfile.ZipInfo(relative, date_time=(2026, 1, 1, 0, 0, 0))
+            for name in sorted(files):
+                entry = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, read_bytes(relative), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+                archive.writestr(entry, read_bytes(files[name]), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         digest = hashlib.sha256(destination.read_bytes()).hexdigest()
         print(f"{destination.name} v{version} sha256:{digest}")
 
