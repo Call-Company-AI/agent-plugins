@@ -9,7 +9,7 @@ Package publication, hosted connection verification, directory review, and direc
 | Display name | Call Company |
 | Publisher | Call Company AI |
 | Repository | https://github.com/Call-Company-AI/agent-plugins |
-| Plugin path | Repository root (`.`) |
+| Plugin path | `plugins/callcompany` |
 | MCP URL | https://api.callcompany.ai/api/mcp |
 | Transport | Streamable HTTP |
 | Authentication | OAuth with dynamic client registration and PKCE |
@@ -31,8 +31,8 @@ Keep plan requirements in setup documentation and reviewer instructions. OpenAI'
 
 ## Claude
 
-1. Validate the repository root with `claude plugin validate . --strict`.
-2. Use the [directory portal](https://claude.ai/directory/manage) to prepare the remote MCP connector and the GitHub plugin bundle, following the portal's current workflow. Select this repository and the root plugin path.
+1. Validate the plugin folder with `claude plugin validate plugins/callcompany --strict` and the marketplace with `claude plugin validate . --strict`. The directory scans only the plugin folder; packaging code and these docs stay outside it.
+2. Use the [directory portal](https://claude.ai/directory/manage) to prepare the remote MCP connector and the GitHub plugin bundle, following the portal's current workflow. Select this repository and the plugin path `plugins/callcompany`.
 3. Use the shared listing details and run the reviewer scenarios against a dedicated account.
 4. Complete required tool review, data-handling declarations, reviewer access and any separate connector linking requested by the portal.
 5. Submit only after the actual results support the attestations. Approval and publication are subsequent steps.

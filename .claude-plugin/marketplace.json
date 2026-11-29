@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "callcompany",
-      "source": ".",
+      "source": "./plugins/callcompany",
       "description": "Review calls, update knowledge, and manage your Call Company AI phone agents from ChatGPT, Codex, and Claude.",
       "category": "productivity"
     }
