@@ -1,7 +1,7 @@
 {
   "name": "callcompany",
-  "version": "0.1.1",
-  "description": "Review calls, update knowledge, and manage your Call Company AI phone agents from ChatGPT, Codex, and Claude.",
+  "version": "0.1.2",
+  "description": "Review calls, follow up on tasks, manage knowledge and integrations, and prepare, test and publish AI phone agent changes.",
   "author": {
     "name": "Call Company AI",
     "url": "https://www.callcompany.ai"

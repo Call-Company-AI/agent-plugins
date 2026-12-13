@@ -11,7 +11,7 @@
     {
       "name": "callcompany",
       "source": "./plugins/callcompany",
-      "description": "Review calls, update knowledge, and manage your Call Company AI phone agents from ChatGPT, Codex, and Claude.",
+      "description": "Review calls, follow up on tasks, manage knowledge and integrations, and prepare, test and publish AI phone agent changes.",
       "category": "productivity"
     }
   ]

@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.1 — unreleased
+## 0.1.2 — 2026-12-13
+
+- Declare OAuth endpoints and dynamic registration for ChatGPT and Codex.
+- Add guidance for callback tasks, campaign approval, connected accounts, delivery checks and simulated testing.
+- Verify the onboarding skill, OAuth settings and review cases when building both archives.
+
+## 0.1.1
 
 - Document hosted MCP access on Pro and above, and direct public API/SDK access on Business and above.
 - Match OpenAI's review-case schema and keep directory listing copy free of plan advertising.
