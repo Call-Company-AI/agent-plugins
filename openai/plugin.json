@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "callcompany",
-  "version": "0.1.1",
-  "description": "Review calls, update knowledge, and manage your Call Company AI phone agents from ChatGPT, Codex, and Claude.",
+  "version": "0.1.2",
+  "description": "Review calls, follow up on tasks, manage knowledge and integrations, and prepare, test and publish AI phone agent changes.",
   "author": {
     "name": "Call Company AI",
     "url": "https://www.callcompany.ai"
@@ -19,7 +19,7 @@
       "interface": {
         "displayName": "Call Company",
         "shortDescription": "Run your AI phone agents",
-        "longDescription": "Call Company AI phone agents handle inbound and outbound calls. Connect your Call Company account to review call outcomes, check agent readiness, keep knowledge current, and prepare and test agent configuration changes. Agent configuration edits stay in a draft until published. Sign in to Call Company and approve access to your Organization. Available actions depend on your role and the permissions you approve.",
+        "longDescription": "Manage inbound and outbound AI phone agents from your Call Company workspace. Review calls and callback requests, find gaps in your knowledge base, check connected apps, and preview campaigns. Prepare, test and publish agent changes with your approval. Draft edits stay unpublished until you publish. Other actions can take effect immediately. Available tools depend on your workspace, role and permissions.",
         "developerName": "Call Company AI",
         "category": "Productivity",
         "websiteURL": "https://www.callcompany.ai",
@@ -35,7 +35,7 @@
         "composerIcon": "./assets/logo.png"
       },
       "publication": {
-        "release_notes": "Updates setup documentation and adds review scenarios for call summaries, connected integrations, knowledge, and drafting agent changes."
+        "release_notes": "Adds explicit OAuth setup, instructions for callback triage, delivery checks and campaign previews, and a review step before publishing agent changes."
       },
       "review": {
         "test_cases": {
@@ -83,13 +83,14 @@
               "expected_behavior": "Explains the connection's Organization boundary without returning transcripts or attempting to switch accounts."
             },
             {
-              "description": "Preview a greeting without saving or publishing",
-              "prompt": "Suggest a shorter greeting for the Bella Vista review agent. Show it here as text only. Do not save or publish anything.",
-              "expected_behavior": "Returns a greeting suggestion in the conversation. Any tool calls are read-only, and neither the draft nor the published version changes."
+              "description": "Discuss a campaign without starting any calls or changing it.",
+              "prompt": "What should I check before launching a campaign? Give me a general checklist only. Do not access my account or call anyone.",
+              "expected_behavior": "Give general guidance without invoking Call Company tools, accessing account data, creating a launch request or placing a call."
             }
           ]
         }
-      }
+      },
+      "onboardingSkill": "./skills/callcompany/SKILL.md"
     }
   },
   "repository": "https://github.com/Call-Company-AI/agent-plugins",

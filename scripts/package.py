@@ -54,14 +54,28 @@ def validate():
     marketplace = read_json(".claude-plugin/marketplace.json")
     require([(p["name"], p["source"]) for p in marketplace["plugins"]] ==
             [("callcompany", f"./{PLUGIN}")], "Marketplace must select the plugin folder")
-    portable = read_json("openai/mcp.json")["mcpServers"]
-    require(portable == {"callcompany": {
-        "type": "streamable-http", "url": MCP_URL,
-    }}, "Portable MCP must use production OAuth without credentials")
+    portable = read_json("openai/mcp.json")
+    require(portable == {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+        "mcpServers": {"callcompany": {
+            "type": "streamable-http", "url": MCP_URL,
+            "extensions": {"com.openai": {"auth": {
+                "type": "oauth", "client": {"mode": "dcr"},
+                "authorizationUrl": "https://oauth.callcompany.ai/oauth2/auth",
+                "tokenUrl": "https://oauth.callcompany.ai/oauth2/token",
+                "registrationUrl": "https://api.callcompany.ai/api/mcp-oauth/register",
+            }}},
+        }},
+    }, "Portable MCP must use production OAuth without credentials")
     require(read_json(f"{PLUGIN}/.mcp.json") == {"mcpServers": {"callcompany": {
         "type": "http", "url": MCP_URL,
     }}}, "Claude MCP must use production OAuth without credentials")
     extension = manifest["extensions"]["com.openai"]
+    skill_path = "skills/callcompany/SKILL.md"
+    require(extension.get("onboardingSkill") == f"./{skill_path}" and skill_path in SHARED,
+            "Use the shared onboarding skill")
+    skill = read_bytes(f"{PLUGIN}/{skill_path}").decode("utf-8")
+    require(skill.startswith("---\nname: callcompany\ndescription: "), "Unexpected skill metadata")
     ui = extension["interface"]
     for key, limit in [("displayName", 30), ("shortDescription", 30),
                        ("longDescription", 4000), ("developerName", 80)]:
@@ -81,6 +95,12 @@ def validate():
     for case in cases["positive"]:
         require(isinstance(case.get("tools_triggered"), str) and case["tools_triggered"].strip(),
                 "Positive tools_triggered must be a nonempty string")
+        tools = [name.strip() for name in case["tools_triggered"].split(",")]
+        require(len(set(tools)) == len(tools) and all(
+            re.fullmatch(r"[a-z][a-z0-9_]*", name) and f"`{name}`" in skill for name in tools
+        ), "Review cases must use distinct tools documented in the shared skill")
+    require(all("tools_triggered" not in case for case in cases["negative"]),
+            "Negative cases must not request tools")
     require(read_bytes("LICENSE") == read_bytes(f"{PLUGIN}/LICENSE"), "Plugin LICENSE must match the repository LICENSE")
     png = read_bytes(f"{PLUGIN}/assets/logo.png")
     require(png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (512, 512),

@@ -1,6 +1,6 @@
 ---
 name: callcompany
-description: Operate a Call Company account with AI phone agents for inbound and outbound calls. Use when the user asks about their Call Company agents, calls, callers, knowledge base, team, reports or invoices, or wants to change what their phone agent says or does.
+description: Manage Call Company AI phone agents. Use for agent setup, inbound and outbound calls, callback tasks, contacts, knowledge, integration setup and delivery, analytics, campaigns, team access, reports or invoices.
 ---
 
 # Call Company
@@ -19,6 +19,9 @@ or app settings and review access on the Call Company page that opens. In Claude
 choose `callcompany` and select Authenticate. Report service errors as errors rather than asking
 for broader permissions.
 
+For a first connection, confirm the intended workspace and ask what the user wants to do.
+Start with a relevant read. Never ask for a password, token or API key in chat.
+
 ## Answering questions
 
 - **Agents:** `list_agents`, then `get_agent` for one agent and `get_agent_readiness` for what it
@@ -29,10 +32,31 @@ for broader permissions.
   existing answer instead of adding a duplicate. When updating, send the record's returned
   revision as `base_revision` if available. On a conflict, reread and reconcile rather than
   overwriting another editor's work.
-- **Integrations:** `list_integrations`, then `get_action_setup` and `preview_action_setup` to check
-  a proposed setup. A preview never saves anything. Use the available reviewed setup tool to
-  save only when the user requested the change and the connection permits it; otherwise guide
-  them to the product. Never bypass setup validation with a generic patch.
+- **Performance** — Use `get_analytics_summary` and `list_call_topics` for aggregate questions.
+  Use `list_knowledge_gaps` to find missing answers. State the time window and agent filters.
+  Do not extrapolate totals from one page of calls.
+- **Callbacks** — Read pending work with `list_tasks`. Verify the task and assignee before an
+  authorized `assign_task`. Only use `resolve_task` when asked. Assignment does not call anyone.
+- **Integrations** — Use `list_integrations` and `get_integration_readiness` to check the selected
+  account. Inspect `get_action_setup`, then `preview_action_setup`. Save a requested change with
+  `configure_action_setup` using the reviewed settings. Check the draft again. Never substitute
+  a different account or destination, or bypass setup validation with a generic patch.
+- **Delivery** — Use `list_effect_deliveries` for after-call status. A queued action is pending.
+  Only use `retry_delivery` for a definite failure when explicitly requested. For unknown results,
+  check the provider first. Use `reconcile_action_outcome` only with the owner's explicit instruction
+  and evidence. Reconciliation records a finding without sending again.
+
+## Outbound calls
+
+1. Use `list_outreaches`, `preview_outreach` and `check_outreach_instructions` to review the intended
+   campaign, audience, opt-outs, calling hours, opening line and blockers. Stop here for preview requests.
+2. Respect `get_calling_rules` and contact restrictions. Do not lift an opt-out to complete a task.
+   Both `test_outreach` and `place_call` can ring a real phone. Each requires explicit instructions
+   for that call and target. A test does not authorize launch.
+3. For an explicitly requested launch, use `prepare_outreach_launch` and return the approval link.
+   Check `get_outreach_launch_confirmation`. Only run `launch_outreach` for the approved, unchanged
+   campaign with the returned confirmation and matching material digest. Stop if approval is missing,
+   canceled, expired or already used. Report the resulting state without claiming calls completed.
 
 ## Changing an agent
 
@@ -45,15 +69,20 @@ for broader permissions.
    force a save. Older deployments may expose only a version check; do not fabricate unsupported
    fields or claim protection against concurrent saves. If another edit is in progress, stop
    and resolve it before writing. Read the saved draft back to verify the result.
-3. `validate_spec`, then `diff_versions` to show the user exactly what changed.
-4. `start_test_scenario`, then poll `get_job` until it finishes. Report the result plainly,
-   including anything that failed.
+3. Use `validate_spec` and `get_publish_review` to explain the changes against the live agent.
+   Use `diff_versions` for distinct versions. For an in-place draft edit compare saved values.
+4. For requested tests, choose a scenario with `list_test_scenarios`, then `start_test_scenario`
+   with simulated tools by default. Check `get_job` for completion. Real tools can book or send
+   through the published agent and require explicit authorization. Report pending jobs as pending.
 5. Publish with `promote_spec` only when the user explicitly asks for the reviewed version in
    this conversation. Read back the live state before reporting success. `rollback_spec`
    changes live calls too and needs an explicit instruction.
 
 ## Rules
 
+- Guardrails are rare: most agents have none. Read `get_skill_standard` before making agent-wide
+  changes. Put job-specific instructions in the skill, facts in knowledge and speaking style in tone.
+- Never collect payment credentials. In ChatGPT, do not sell upgrades or purchase digital services.
 - Writes are never retried for you. Keep each write's `idempotency_key` with its exact body. After a
   timeout, read the result back first (`get_spec`, `search_knowledge`), and retry only with the
   same key.

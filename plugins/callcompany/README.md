@@ -42,30 +42,35 @@ codex mcp add callcompany --url https://api.callcompany.ai/api/mcp
 codex mcp login callcompany
 ```
 
-The root `plugin.json`, `mcp.json`, and `skills/` also form the portable package for ChatGPT and Codex. Maintainers can generate an uploadable ZIP using the command below.
+The ChatGPT and Codex ZIP combines the manifests in `openai/` with the shared skill, documentation and logo. The connection uses OAuth with dynamic client registration.
 
 ## Try it
 
 - “Which of my agents are ready to take calls?”
 - “Summarize my two most recent calls.”
+- “Which callback tasks are still pending? Leave them open.”
+- “Check whether recent CRM updates failed. Do not retry anything.”
+- “Preview the campaign opening line, calling hours and blockers without making a call.”
+- “Which questions did callers ask that our knowledge base could not answer?”
 - “Change my agent's greeting to ‘Welcome to Bella Vista. How can I help?’”
 
 Agent configuration edits remain drafts until published. Other writes can have immediate effects; the assistant should explain the particular action and follow your authorization. The included skill requires explicit instructions for publication, rollback, phone changes, and other consequential actions. Server permissions remain authoritative.
 
 ## Data and access
 
-Authorized tool results may include agent configuration, knowledge, call records, and transcripts. They travel between Call Company's servers and the assistant provider you connect. Share only the data needed for your request. Disconnect or revoke access in Call Company → Settings → AI assistants. A downgrade pauses developer runtime access; existing credentials do not bypass the current plan. Configuration and revocation remain available. If your billing screen does not offer Pro or Business, contact support for help moving from a legacy plan.
+Authorized results can include agent settings, knowledge, caller contact details, transcripts, connected app names, tasks, campaigns and billing information. They travel between Call Company's servers and the assistant provider you connect. Share only the data needed for your request. Disconnect or revoke access in Call Company → Settings → AI assistants. A downgrade pauses developer runtime access; existing credentials do not bypass the current plan. Configuration and revocation remain available. If your billing screen does not offer Pro or Business, contact support for help moving from a legacy plan.
 
 [Privacy](https://www.callcompany.ai/privacy) · [Terms](https://www.callcompany.ai/terms) · [Support](https://www.callcompany.ai/contact) · [Connector documentation](https://app.callcompany.ai/docs/mcp-access)
 
 ## Maintain and package
 
-Python 3.10+ is sufficient; packaging has no third-party dependencies.
+Run these commands from the repository root with Python 3.10+ and Claude Code installed.
 
 ```sh
 python3 scripts/package.py --check
 python3 scripts/package.py
 claude plugin validate . --strict
+claude plugin validate plugins/callcompany --strict --profile directory
 ```
 
 This creates reproducible `dist/callcompany-chatgpt.zip` and `dist/callcompany-claude.zip` archives using explicit file lists. See [submission preparation](https://github.com/Call-Company-AI/agent-plugins/blob/main/docs/submissions.md). Reviewer credentials and account-specific evidence belong outside this public repository and its ZIPs.

@@ -3,7 +3,20 @@
   "mcpServers": {
     "callcompany": {
       "type": "streamable-http",
-      "url": "https://api.callcompany.ai/api/mcp"
+      "url": "https://api.callcompany.ai/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://oauth.callcompany.ai/oauth2/auth",
+            "tokenUrl": "https://oauth.callcompany.ai/oauth2/token",
+            "registrationUrl": "https://api.callcompany.ai/api/mcp-oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
