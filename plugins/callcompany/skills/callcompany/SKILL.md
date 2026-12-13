@@ -6,8 +6,8 @@ description: Manage Call Company AI phone agents. Use for agent setup, inbound a
 # Call Company
 
 Call Company runs AI phone agents that handle inbound and outbound calls for a business. The `callcompany` MCP server
-acts on the one Organization that approved this connection, with exactly the permissions it
-granted. Tools may be unavailable because of permissions, role, plan, connection state, or a
+defaults to the connected Organization. The approved permissions determine whether the
+connection can also reach other Organizations the user owns or administers. Tools may be unavailable because of permissions, role, plan, connection state, or a
 service error. Check the reported connection status before naming a cause; point the user to
 Call Company → Settings → AI assistants when access needs review. Never work around a missing tool.
 
@@ -20,7 +20,22 @@ choose `callcompany` and select Authenticate. Report service errors as errors ra
 for broader permissions.
 
 For a first connection, confirm the intended workspace and ask what the user wants to do.
+Keep the selected connection fixed. If it is unavailable or belongs to the wrong environment,
+stop and explain how to reconnect. Never fall back to another connection.
 Start with a relevant read. Never ask for a password, token or API key in chat.
+
+## Choosing the Organization
+
+- Use the connected Organization by default. If the user names another company, use
+  `list_organizations` when available. Resolve ambiguous names with the user before reading
+  or writing company data. If access is missing, stop.
+- For another company, pass its verified `organization_id` on every scoped tool call,
+  including pagination, follow-up reads, edits and verification. Omitting it selects the
+  connected company again. If a tool cannot target the intended company, stop.
+- Keep agent IDs, draft revisions, approval IDs and retry keys within the selected company.
+  When the target changes, resolve the agent again and review any pending write there.
+- Use `create_organization` only on an explicit request to create a company. Explain the
+  plan and dashboard change before proceeding. Never create a company to resolve missing access.
 
 ## Answering questions
 
