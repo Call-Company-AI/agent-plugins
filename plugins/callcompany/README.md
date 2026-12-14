@@ -6,6 +6,8 @@ This repository contains connection settings and a workflow skill. Call Company'
 
 ## Connect
 
+The connected Organization is the default. If you grant account-wide Organization access, the assistant can also work in other companies you own or administer. Name the company and agent you intend to change. To isolate testing, use a separate login with access only to test data.
+
 The production MCP URL is:
 
 ```text

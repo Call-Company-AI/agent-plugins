@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-12-13
+
+- Keep the intended connection and company across follow-up reads, edits and verification.
+- Stop on an ambiguous or unavailable company and require an explicit request for company creation.
+- Clarify how to isolate reviewer accounts with multi-Organization permissions.
+
 ## 0.1.2 — 2026-12-13
 
 - Declare OAuth endpoints and dynamic registration for ChatGPT and Codex.
