@@ -1,7 +1,7 @@
 {
   "name": "callcompany",
-  "version": "0.1.3",
-  "description": "Review calls, follow up on tasks, manage knowledge and integrations, and prepare, test and publish AI phone agent changes.",
+  "version": "1.0.0",
+  "description": "Run your Call Company AI phone agents from a chat: review calls, update knowledge, test changes and publish them when you approve.",
   "author": {
     "name": "Call Company AI",
     "url": "https://www.callcompany.ai"
@@ -16,7 +16,7 @@
   "license": "ISC",
   "displayName": "Call Company",
   "icon": "./assets/logo.png",
-  "documentationUrl": "https://github.com/Call-Company-AI/agent-plugins#readme",
+  "documentationUrl": "https://app.callcompany.ai/docs/mcp-access",
   "supportUrl": "https://www.callcompany.ai/contact",
   "privacyPolicyUrl": "https://www.callcompany.ai/privacy",
   "termsOfServiceUrl": "https://www.callcompany.ai/terms"

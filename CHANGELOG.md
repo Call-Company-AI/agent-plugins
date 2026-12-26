@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 — 2026-12-26
+
+- First version for the public Claude and ChatGPT directories, with listing texts rewritten in plain language.
+- The ChatGPT and Codex package asks for a fixed set of permissions. Buying phone numbers, company-wide settings and creating companies stay in the dashboard.
+- Outgoing calls: the assistant checks that the first sentence says an AI assistant is calling, and asks when it is unclear whether the business may contact someone.
+- Say that knowledge edits reach callers only after publishing.
+- Name the settings page as it is in the product: Settings → MCP.
+
 ## 0.1.3 — 2026-12-13
 
 - Keep the intended connection and company across follow-up reads, edits and verification.

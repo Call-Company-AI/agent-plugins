@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "callcompany",
-  "version": "0.1.3",
-  "description": "Review calls, follow up on tasks, manage knowledge and integrations, and prepare, test and publish AI phone agent changes.",
+  "version": "1.0.0",
+  "description": "Run your Call Company AI phone agents from a chat: review calls, update knowledge, test changes and publish them when you approve.",
   "author": {
     "name": "Call Company AI",
     "url": "https://www.callcompany.ai"
@@ -19,25 +19,28 @@
       "interface": {
         "displayName": "Call Company",
         "shortDescription": "Run your AI phone agents",
-        "longDescription": "Manage inbound and outbound AI phone agents from your Call Company workspace. Review calls and callback requests, find gaps in your knowledge base, check connected apps, and preview campaigns. Prepare, test and publish agent changes with your approval. Draft edits stay unpublished until you publish. Other actions can take effect immediately. Available tools depend on your workspace, role and permissions.",
+        "longDescription": "Call Company gives businesses AI phone agents that answer calls and make calls for them. Connect your Call Company account to run those agents from a chat.\n\nWhat you can do\n• See what happened on your calls: who called, what they needed and how it ended.\n• Find the questions your agent could not answer and add the answers to its knowledge.\n• Change what an agent says and does as a draft, try it in simulated calls, and publish it when you approve.\n• Follow up on callback requests, contacts and the updates sent to your other apps after calls.\n• Prepare a calling campaign, check its audience, opening line and calling hours, and start it when you approve.\n\nGood to know\n• You need a Call Company account with AI assistant access, and the owner or admin role.\n• Changes to an agent or its knowledge reach callers only after you publish. Other changes, such as contacts and callback requests, apply right away.\n• Phone numbers, plans and company-wide settings are managed in the Call Company dashboard, not here.\n• Do not use it for health records or payment card details.",
         "developerName": "Call Company AI",
         "category": "Productivity",
         "websiteURL": "https://www.callcompany.ai",
         "supportURL": "https://www.callcompany.ai/contact",
         "privacyPolicyURL": "https://www.callcompany.ai/privacy",
         "termsOfServiceURL": "https://www.callcompany.ai/terms",
+        "brandColor": "#E8063C",
         "logo": "./assets/logo.png",
         "defaultPrompt": [
           "Summarize my two most recent calls",
           "What does my phone agent still need before it can go live?",
-          "Which integrations are connected to my Organization?"
+          "Which caller questions could my agent not answer?"
         ],
         "composerIcon": "./assets/logo.png"
       },
       "publication": {
-        "release_notes": "Adds explicit OAuth setup, instructions for callback triage, delivery checks and campaign previews, and a review step before publishing agent changes."
+        "release_notes": "First public release. Review calls, follow up on callback requests, keep your agent's knowledge current, check connected apps, prepare campaigns, and test and publish agent changes with your approval."
       },
       "review": {
+        "commerce": false,
+        "commerce_description": "This plugin does not sell anything or take payments. Users sign in to an existing Call Company account. Buying phone numbers and changing plans are not available through it.",
         "test_cases": {
           "positive": [
             {

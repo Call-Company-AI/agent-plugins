@@ -12,6 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 MCP_URL = "https://api.callcompany.ai/api/mcp"
 # The Claude plugin folder: the directory scans only this folder, so packaging code stays outside it.
 PLUGIN = "plugins/callcompany"
+# What the ChatGPT version asks for: everything the server offers except buying numbers
+# (numbers:write), company-wide settings (organizations:write) and other companies
+# (account:organizations). offline_access keeps the connection signed in.
+CHATGPT_SCOPES = """
+analytics:read audit:read billing:read calls:read capabilities:read contacts:read contacts:write inbox:read
+inbox:write integrations:read integrations:write knowledge:read knowledge:write live_info:write members:read
+members:write numbers:read offline_access organizations:read outreaches:launch outreaches:read outreaches:write
+reports:read reports:write specs:promote specs:read specs:write transfer_destinations:read
+transfer_destinations:write
+""".split()
 SHARED = (
     "README.md", "LICENSE", "assets/README.md", "assets/logo.png",
     "skills/callcompany/SKILL.md",
@@ -64,9 +74,10 @@ def validate():
                 "authorizationUrl": "https://oauth.callcompany.ai/oauth2/auth",
                 "tokenUrl": "https://oauth.callcompany.ai/oauth2/token",
                 "registrationUrl": "https://api.callcompany.ai/api/mcp-oauth/register",
+                "baseScopes": CHATGPT_SCOPES, "defaultScopes": [],
             }}},
         }},
-    }, "Portable MCP must use production OAuth without credentials")
+    }, "Portable MCP must use production OAuth with the reviewed permissions and no credentials")
     require(read_json(f"{PLUGIN}/.mcp.json") == {"mcpServers": {"callcompany": {
         "type": "http", "url": MCP_URL,
     }}}, "Claude MCP must use production OAuth without credentials")
@@ -86,6 +97,7 @@ def validate():
         require(ui[key] == "./assets/logo.png", f"Unexpected asset: {key}")
     require(len(ui["defaultPrompt"]) <= 3 and all(len(p) <= 128 for p in ui["defaultPrompt"]),
             "Invalid starter prompts")
+    require(extension["review"].get("commerce") is False, "The ChatGPT version sells nothing")
     cases = extension["review"]["test_cases"]
     require(len(cases["positive"]) == 5 and len(cases["negative"]) == 3, "Need 5 positive / 3 negative cases")
     for case in cases["positive"] + cases["negative"]:
@@ -111,6 +123,10 @@ def validate():
             text = content.decode("utf-8")
             require(not re.search(r"-----BEGIN .*PRIVATE KEY-----|Bearer\s+[A-Za-z0-9._-]{20,}|sk-[A-Za-z0-9_-]{20,}", text),
                     f"Potential credential in {relative}")
+    # OpenAI refuses listings that advertise subscriptions, and this README ships in the ChatGPT ZIP too.
+    listing = json.dumps(manifest) + read_bytes(f"{PLUGIN}/README.md").decode("utf-8")
+    require(not re.search(r"\b(pro|business|starter) (or higher|plan)|free trial|\bpricing\b", listing, re.I),
+            "Listing texts must not advertise plans")
     require(len(read_bytes(f"{PLUGIN}/README.md").split()) >= 40, "Missing plugin documentation")
     return manifest["version"]
 
