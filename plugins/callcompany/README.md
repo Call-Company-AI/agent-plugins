@@ -18,7 +18,7 @@
 - **Read:** agents and their settings, calls and transcripts, contacts, callback requests, knowledge, connected apps, campaigns, reports, team members, change history, usage and invoices.
 - **Prepare:** changes to an agent or its knowledge. Callers hear them only after you publish, and you can test them first in simulated calls.
 - **Change right away:** contacts, callback requests, team access, connected apps and report settings.
-- **Act for real:** publish an agent, pause or resume its calls, and place calls or start a campaign. The assistant is told to do these only when you ask for that exact action. Before an outgoing call it also checks that the first sentence says an AI assistant is calling.
+- **Act for real:** publish an agent, pause or resume its calls, and place calls or start a campaign. The assistant is told to do these only when you ask for that exact action. Before an outgoing call it also checks that the first sentence says an AI assistant is calling. A campaign starts only after someone with permission approves it on the Call Company page.
 
 What you see depends on your role and on the access you approve. In ChatGPT, buying phone numbers, company-wide settings and creating companies stay in the Call Company dashboard.
 
