@@ -1,80 +1,51 @@
 # Call Company
 
-Connect Claude, ChatGPT, Codex, and other MCP clients to your [Call Company](https://www.callcompany.ai) account. Review call outcomes, check readiness, update knowledge, and prepare, test, and publish configuration changes for AI phone agents that handle inbound and outbound calls.
+[Call Company](https://www.callcompany.ai) gives businesses AI phone agents that answer calls and make calls for them. This plugin lets you run those agents from Claude, ChatGPT or Codex: see what happened on your calls, correct what an agent says, and publish the change when you are happy with it.
 
-This repository contains connection settings and a workflow skill. Call Company's backend remains hosted; this package does not run a local server. A Call Company account on **Pro or higher** is required for this hosted MCP connection. Direct public API and SDK access require **Business or higher**; customer webhooks require **Pro or higher**. Available tools also depend on your Organization, role, and approved permissions.
+## What you can ask
+
+- “Summarize my two most recent calls.”
+- “Which caller questions could my agent not answer?”
+- “Add our holiday hours to the knowledge base.”
+- “Change my agent's greeting to ‘Welcome to Bella Vista. How can I help?’”
+- “What does my agent still need before it can take calls?”
+- “Which callback requests are still open?”
+- “Did last week's updates reach our CRM? Don't send anything again.”
+- “Show me the opening line, calling hours and blockers for the campaign, without calling anyone.”
+
+## What it can do in your account
+
+- **Read:** agents and their settings, calls and transcripts, contacts, callback requests, knowledge, connected apps, campaigns, reports, team members, change history, usage and invoices.
+- **Prepare:** changes to an agent or its knowledge. Callers hear them only after you publish, and you can test them first in simulated calls.
+- **Change right away:** contacts, callback requests, team access, connected apps and report settings.
+- **Act for real:** publish an agent, pause or resume its calls, buy a phone number (added to your Call Company bill), and place calls or start a campaign. The assistant is told to do these only when you ask for that exact action. Before an outgoing call it also checks that the first sentence says an AI assistant is calling. A single call goes out as soon as you ask for it. A campaign starts only after someone with permission approves it on the Call Company page.
+
+What you see depends on your role and on the access you approve. In ChatGPT, buying phone numbers, company-wide settings and creating companies stay in the Call Company dashboard.
 
 ## Connect
 
-The connected Organization is the default. If you grant account-wide Organization access, the assistant can also work in other companies you own or administer. Name the company and agent you intend to change. To isolate testing, use a separate login with access only to test data.
+You need a Call Company account with AI assistant access, and the owner or admin role in it.
 
-The production MCP URL is:
+- **Claude:** find Call Company in the directory, select Connect, sign in and approve access. To add it yourself, go to Customize → Connectors, select +, choose Add custom connector and paste the address below.
+- **Claude Code:** run `/plugin marketplace add Call-Company-AI/agent-plugins`, then `/plugin install callcompany@callcompany`. Run `/mcp`, choose `callcompany` and select Authenticate.
+- **ChatGPT:** find Call Company under Plugins, connect it, sign in and approve access.
+- **Codex:** run `codex mcp add callcompany --url https://api.callcompany.ai/api/mcp`, then `codex mcp login callcompany`.
+- **Other apps:** add the address below as a remote MCP server. It uses Streamable HTTP and OAuth sign-in.
 
 ```text
 https://api.callcompany.ai/api/mcp
 ```
 
-Use Streamable HTTP with OAuth. Sign in on the Call Company page and review the requested permissions. Never paste an API key, password, or access token into a conversation or commit it to this repository.
-
-### Claude
-
-In Claude, add a custom remote connector with the URL above, then connect your account. See [Claude's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
-
-In Claude Code, install the workflow skill and connection together:
-
-```text
-/plugin marketplace add Call-Company-AI/agent-plugins
-/plugin install callcompany@callcompany
-```
-
-Run `/mcp`, select `callcompany`, and authenticate when prompted. For an MCP-only connection instead:
-
-```sh
-claude mcp add --transport http callcompany https://api.callcompany.ai/api/mcp
-```
-
-### ChatGPT and Codex
-
-The public directory packages are being prepared; this repository does not imply directory approval. For supported custom MCP connections, use the URL above and OAuth. ChatGPT custom connections depend on your plan and workspace settings; follow [OpenAI's connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
-
-In Codex CLI, connect directly:
-
-```sh
-codex mcp add callcompany --url https://api.callcompany.ai/api/mcp
-codex mcp login callcompany
-```
-
-The ChatGPT and Codex ZIP combines the manifests in `openai/` with the shared skill, documentation and logo. The connection uses OAuth with dynamic client registration.
-
-## Try it
-
-- “Which of my agents are ready to take calls?”
-- “Summarize my two most recent calls.”
-- “Which callback tasks are still pending? Leave them open.”
-- “Check whether recent CRM updates failed. Do not retry anything.”
-- “Preview the campaign opening line, calling hours and blockers without making a call.”
-- “Which questions did callers ask that our knowledge base could not answer?”
-- “Change my agent's greeting to ‘Welcome to Bella Vista. How can I help?’”
-
-Agent configuration edits remain drafts until published. Other writes can have immediate effects; the assistant should explain the particular action and follow your authorization. The included skill requires explicit instructions for publication, rollback, phone changes, and other consequential actions. Server permissions remain authoritative.
+The assistant works in the company you connect. If you also approve access to your other companies, name the one you mean. More help: [Connect Claude, ChatGPT or another AI assistant](https://app.callcompany.ai/docs/mcp-access).
 
 ## Data and access
 
-Authorized results can include agent settings, knowledge, caller contact details, transcripts, connected app names, tasks, campaigns and billing information. They travel between Call Company's servers and the assistant provider you connect. Share only the data needed for your request. Disconnect or revoke access in Call Company → Settings → AI assistants. A downgrade pauses developer runtime access; existing credentials do not bypass the current plan. Configuration and revocation remain available. If your billing screen does not offer Pro or Business, contact support for help moving from a legacy plan.
+The plugin is a set of written instructions and the address of Call Company's own server. It runs no code on your computer, and sends your requests only to Call Company.
 
-[Privacy](https://www.callcompany.ai/privacy) · [Terms](https://www.callcompany.ai/terms) · [Support](https://www.callcompany.ai/contact) · [Connector documentation](https://app.callcompany.ai/docs/mcp-access)
+The answers go from Call Company to the assistant you use, and that assistant's provider handles them under your account with it. They can include names, phone numbers and call transcripts, so ask only for what you need. Never put passwords, access keys, payment card numbers or health records in a conversation.
 
-## Maintain and package
+To end access, open Call Company → Settings → MCP and disconnect the assistant. Its next request is refused.
 
-Run these commands from the repository root with Python 3.10+ and Claude Code installed.
+[Privacy](https://www.callcompany.ai/privacy) · [Terms](https://www.callcompany.ai/terms) · [Support](https://www.callcompany.ai/contact)
 
-```sh
-python3 scripts/package.py --check
-python3 scripts/package.py
-claude plugin validate . --strict
-claude plugin validate plugins/callcompany --strict --profile directory
-```
-
-This creates reproducible `dist/callcompany-chatgpt.zip` and `dist/callcompany-claude.zip` archives using explicit file lists. See [submission preparation](https://github.com/Call-Company-AI/agent-plugins/blob/main/docs/submissions.md). Reviewer credentials and account-specific evidence belong outside this public repository and its ZIPs.
-
-The package code and documentation use the [ISC license](LICENSE). Call Company names and branding remain their owners' property; see [branding](assets/README.md).
+The files in this folder use the [ISC license](LICENSE). The Call Company name and logo are not part of it; see [branding](assets/README.md).

@@ -5,13 +5,13 @@
     "url": "https://www.callcompany.ai"
   },
   "metadata": {
-    "description": "Official Call Company assistant plugin."
+    "description": "AI phone agents from Call Company, run from your assistant."
   },
   "plugins": [
     {
       "name": "callcompany",
       "source": "./plugins/callcompany",
-      "description": "Review calls, follow up on tasks, manage knowledge and integrations, and prepare, test and publish AI phone agent changes.",
+      "description": "Run your Call Company AI phone agents from a chat: review calls, update knowledge, test changes and publish them when you approve.",
       "category": "productivity"
     }
   ]

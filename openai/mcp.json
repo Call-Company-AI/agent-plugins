@@ -13,7 +13,39 @@
             "registrationUrl": "https://api.callcompany.ai/api/mcp-oauth/register",
             "client": {
               "mode": "dcr"
-            }
+            },
+            "baseScopes": [
+              "analytics:read",
+              "audit:read",
+              "billing:read",
+              "calls:read",
+              "capabilities:read",
+              "contacts:read",
+              "contacts:write",
+              "inbox:read",
+              "inbox:write",
+              "integrations:read",
+              "integrations:write",
+              "knowledge:read",
+              "knowledge:write",
+              "live_info:write",
+              "members:read",
+              "members:write",
+              "numbers:read",
+              "offline_access",
+              "organizations:read",
+              "outreaches:launch",
+              "outreaches:read",
+              "outreaches:write",
+              "reports:read",
+              "reports:write",
+              "specs:promote",
+              "specs:read",
+              "specs:write",
+              "transfer_destinations:read",
+              "transfer_destinations:write"
+            ],
+            "defaultScopes": []
           }
         }
       }
