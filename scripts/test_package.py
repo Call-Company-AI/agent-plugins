@@ -29,6 +29,11 @@ class PackageTests(unittest.TestCase):
             manifest["mcpServers"]["callcompany"]["extensions"]["com.openai"]["auth"][key] = value
             self.reject_manifest("openai/mcp.json", manifest, "production OAuth")
 
+    def test_refuses_the_retired_read_only_package_name(self):
+        manifest = package.read_json("openai/plugin.json")
+        manifest["name"] = "callcompany"
+        self.reject_manifest("openai/plugin.json", manifest, "production OpenAI package name")
+
     def test_refuses_unknown_review_tool(self):
         manifest = package.read_json("openai/plugin.json")
         manifest["extensions"]["com.openai"]["review"]["test_cases"]["positive"][0]["tools_triggered"] = "unused_tool"

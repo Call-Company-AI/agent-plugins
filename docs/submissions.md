@@ -24,7 +24,9 @@ Submit two listings in the [directory portal](https://claude.ai/directory/manage
 
 ## ChatGPT and Codex
 
-Upload `dist/callcompany-chatgpt.zip` in [OpenAI Platform → Plugins](https://platform.openai.com/plugins). The ZIP carries the listing, the review cases and the sign-in settings. See [submission](https://developers.openai.com/plugins/deploy/submission).
+Upload `dist/callcompany-chatgpt.zip` in [OpenAI Platform → Plugins](https://platform.openai.com/plugins). The ZIP carries the listing, the review cases and the sign-in settings.
+
+Use the OpenAI package ID `call-company` for the production connection. The earlier `callcompany` draft points at a retired read-only endpoint and the portal rejects a different URL on that draft. Keep the MCP server key, skill name and Claude plugin name as `callcompany`. Both listings display **Call Company**. See [submission](https://developers.openai.com/plugins/deploy/submission).
 
 `baseScopes` in `openai/mcp.json` lists the permissions this version asks for. Three are left out on purpose:
 

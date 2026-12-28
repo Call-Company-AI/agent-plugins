@@ -57,7 +57,8 @@ def require(condition, message):
 def validate():
     manifest = read_json("openai/plugin.json")
     claude = read_json(f"{PLUGIN}/.claude-plugin/plugin.json")
-    require(manifest["name"] == claude["name"] == "callcompany", "Plugin names must agree")
+    require(manifest["name"] == "call-company", "Use the production OpenAI package name")
+    require(claude["name"] == "callcompany", "Use the Claude marketplace plugin name")
     require(manifest["version"] == claude["version"], "Plugin versions must agree")
     require(re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "Use a semantic version")
     require(manifest["license"] == claude["license"] == "ISC", "Preserve the package license")

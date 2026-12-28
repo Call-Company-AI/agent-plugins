@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "callcompany",
+  "name": "call-company",
   "version": "1.0.0",
   "description": "Run your Call Company AI phone agents from a chat: review calls, update knowledge, test changes and publish them when you approve.",
   "author": {
@@ -21,7 +21,7 @@
         "shortDescription": "Run your AI phone agents",
         "longDescription": "Call Company gives businesses AI phone agents that answer calls and make calls for them. Connect your Call Company account to run those agents from a chat.\n\nWhat you can do\n• See what happened on your calls: who called, what they needed and how it ended.\n• Find the questions your agent could not answer and add the answers to its knowledge.\n• Change what an agent says and does as a draft, try it in simulated calls, and publish it when you approve.\n• Follow up on callback requests, contacts and the updates sent to your other apps after calls.\n• Prepare a calling campaign, check its audience, opening line and calling hours, and start it when you approve.\n\nGood to know\n• You need a Call Company account with AI assistant access, and the owner or admin role.\n• Changes to an agent or its knowledge reach callers only after you publish. Other changes, such as contacts and callback requests, apply right away.\n• A single call goes out as soon as you ask for it. A calling campaign starts only after someone with permission approves it on the Call Company page.\n• Phone numbers, plans and company-wide settings are managed in the Call Company dashboard, not here.\n• Do not use it for health records or payment card details.",
         "developerName": "Call Company AI",
-        "category": "Productivity",
+        "category": "Communication",
         "websiteURL": "https://www.callcompany.ai",
         "supportURL": "https://www.callcompany.ai/contact",
         "privacyPolicyURL": "https://www.callcompany.ai/privacy",
