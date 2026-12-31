@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-31
+
+- Check draft knowledge separately when a company search returns no matching entries.
+- Clarify when a single call starts and how to report a scheduled call.
+- Explain that replacing blocked numbers affects live calls immediately.
+
 ## 1.0.0 — 2026-12-26
 
 - First version for the public Claude and ChatGPT directories, with listing texts rewritten in plain language.

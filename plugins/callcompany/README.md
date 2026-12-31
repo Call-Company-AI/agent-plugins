@@ -16,9 +16,9 @@
 ## What it can do in your account
 
 - **Read:** agents and their settings, calls and transcripts, contacts, callback requests, knowledge, connected apps, campaigns, reports, team members, change history, usage and invoices.
-- **Prepare:** changes to an agent or its knowledge. Callers hear them only after you publish, and you can test them first in simulated calls.
-- **Change right away:** contacts, callback requests, team access, connected apps and report settings.
-- **Act for real:** publish an agent, pause or resume its calls, buy a phone number (added to your Call Company bill), and place calls or start a campaign. The assistant is told to do these only when you ask for that exact action. Before an outgoing call it also checks that the first sentence says an AI assistant is calling. A single call goes out as soon as you ask for it. A campaign starts only after someone with permission approves it on the Call Company page.
+- **Prepare:** a draft greeting or a change to the agent’s knowledge. You can try these in a simulated call before publishing them to callers.
+- **Change right away:** blocked numbers, contacts, callback requests, team access, connected apps and report settings.
+- **Act for real:** publish an agent, pause or resume its calls, buy a phone number (added to your Call Company bill), and place calls or start a campaign. The assistant is told to do these only when you ask for that exact action. Before an outgoing call it also checks that the first sentence says an AI assistant is calling. A single call can start immediately. Outside calling hours, it waits until the next allowed time. A campaign starts only after someone with permission approves it on the Call Company page.
 
 What you see depends on your role and on the access you approve. In ChatGPT, buying phone numbers, company-wide settings and creating companies stay in the Call Company dashboard.
 
